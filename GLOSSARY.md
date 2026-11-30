@@ -17,3 +17,17 @@ _Avoid_: today, calendar day
 **Public metric**:
 A Whoop number the site may show visitors: recovery %, day strain, sleep performance %. Every other Whoop value (HRV, resting HR, body weight) is private and never leaves the server.
 _Avoid_: stats, health data
+
+### Projects
+
+**Personal project**:
+A project Adam built end to end (hackathon builds, his own repos). Shown as project cards.
+_Avoid_: project (when the kind matters)
+
+**Open-source contribution**:
+An upstream project Adam doesn't own, together with the merged pull requests he landed in it. Shown separately from personal projects.
+_Avoid_: OSS project, contribution card
+
+**Contributed PR**:
+One merged pull request Adam authored in an open-source contribution's repo, with its title and a note on what he changed. Only merged PRs are listed.
+_Avoid_: PR (alone), commit
