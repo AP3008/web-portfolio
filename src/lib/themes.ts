@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 export type ThemeVariant = "classic" | "moon" | "dawn";
 
 export interface RosePinePalette {
@@ -71,6 +73,27 @@ export const ROSE_PINE_PALETTES: Record<ThemeVariant, RosePinePalette> = {
     highlightHigh: "#cecacd",
   },
 };
+
+/** The `--rp-*` CSS variables DOM components read via `var(--rp-*)`. The chosen text colour overrides `--rp-text`. */
+export function rosePineCssVars(palette: RosePinePalette, textColor: string): CSSProperties {
+  return {
+    "--rp-base": palette.base,
+    "--rp-surface": palette.surface,
+    "--rp-overlay": palette.overlay,
+    "--rp-muted": palette.muted,
+    "--rp-subtle": palette.subtle,
+    "--rp-text": textColor,
+    "--rp-love": palette.love,
+    "--rp-gold": palette.gold,
+    "--rp-rose": palette.rose,
+    "--rp-pine": palette.pine,
+    "--rp-foam": palette.foam,
+    "--rp-iris": palette.iris,
+    "--rp-highlight-low": palette.highlightLow,
+    "--rp-highlight-med": palette.highlightMed,
+    "--rp-highlight-high": palette.highlightHigh,
+  } as CSSProperties;
+}
 
 /** Default light-text color for Classic/Moon */
 export const DEFAULT_TEXT_COLOR = "#e0def4";

@@ -10,6 +10,8 @@ import { ProjectTriangle } from "./ProjectTriangle";
 import { InfoBar } from "./InfoBar";
 import { InfoSection } from "./InfoSection";
 import { WorkExperience } from "./WorkExperience";
+import { openSourceContributions } from "@/components/desk/data/openSource";
+import { OpenSourceCarousel } from "@/components/open-source/OpenSourceCarousel";
 
 const GREETING = "Hey! I'm Adam";
 const TYPING_SPEED_MS = 80;
@@ -116,7 +118,23 @@ export function TwoDExperience() {
 
         {/* Triangle flip cards */}
         <ProjectTriangle />
+      </section>
 
+      {openSourceContributions.length > 0 && (
+        <section className="flex flex-col items-center gap-8 px-4 py-16 sm:px-8 sm:py-24 md:px-16 lg:px-24">
+          <div className="flex w-full max-w-xl flex-col gap-8">
+            <h2
+              className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl"
+              style={{ color: "var(--rp-text)" }}
+            >
+              Open Source
+            </h2>
+            <OpenSourceCarousel />
+          </div>
+        </section>
+      )}
+
+      <section className="flex flex-col items-center gap-8 px-4 pb-16">
         {/* Learn more link */}
         <Link
           href="/2d/about"

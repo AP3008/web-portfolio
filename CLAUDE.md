@@ -46,6 +46,7 @@ There is no test suite.
 | `docs/theme.md` | Rosé Pine variants, text colours, applying the theme |
 | `docs/api.md` | `src/app/api/*` routes, the external Go API, env vars |
 | `docs/adding-a-project.md` | adding a project card (2D + 3D) |
+| `docs/adding-an-open-source-contribution.md` | adding an open-source contribution or contributed PR |
 
 ## Agent skills
 
