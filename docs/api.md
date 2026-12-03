@@ -5,6 +5,7 @@
 | Route | Method | Does | Cache |
 | --- | --- | --- | --- |
 | `/api/github-commits` | GET | The latest commit (message, SHA, additions/deletions) for every repo in `PROJECT_REPOS`, plus the 3 most recent `AP3008/web-portfolio` commits | `revalidate = 3600`, `s-maxage=3600` |
+| `/api/github-stars` | GET | `{ stars: Record<"owner/name", number \| null> }` for every repo in `openSourceContributions`. Always 200. A failed refresh keeps the last good count; a cold failure (nothing cached yet) returns `null` and the UI hides it | `revalidate = 3600`, per-repo `unstable_cache` (3600s) |
 | `/api/spotify` | GET | Now playing or last played track (`SpotifyTrack`) | 60s |
 | `/api/whoop` | GET | `LivePulse` (`src/lib/whoop.ts`): `{ date, recovery, strain \| null, sleepPerformance \| null }` for the Whoop day of the latest scored recovery. Only these public metrics leave the server. Any failure → `500 { error }` | `force-dynamic`, `s-maxage=3600, stale-while-revalidate=3600` |
 | `/api/weather` | GET | Open-Meteo condition + time of day for London, Ontario | 30 min |
