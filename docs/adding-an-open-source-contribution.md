@@ -1,6 +1,6 @@
 # Adding an open-source contribution
 
-An open-source contribution is an upstream repo Adam doesn't own, plus the contributed PRs (merged pull requests) he landed in it. Every contribution shows in the Open Source carousel on `/2d/projects` and in the 3D projects modal. You edit one file.
+An open-source contribution is an upstream repo Adam doesn't own, plus the contributed PRs (merged pull requests) he landed in it. Every contribution shows on every surface. You edit one file.
 
 ## `src/components/desk/data/openSource.ts`
 
