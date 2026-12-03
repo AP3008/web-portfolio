@@ -39,7 +39,7 @@ PowerShell look: white text, `PS C:\Users\Adam>` prompt. Keystrokes go to a hidd
 
 ## Modals
 
-- **Projects** (`ProjectPortalModal`): starts with the Open Source carousel (`OpenSourceCarousel`, shared with `/2d/projects`): one slide per open-source contribution in `data/openSource.ts`, with star counts from `/api/github-stars`. See `docs/adding-an-open-source-contribution.md`. Then a card for each entry in `data/projects.tsx` showing its latest commit, plus a "Most Recent Commit: web-portfolio" section. Commit data comes from `/api/github-commits`. See `docs/adding-a-project.md`.
+- **Projects** (`ProjectPortalModal`): under the typed "Featured Projects" title, the Open Source carousel (`OpenSourceCarousel`, shared with `/2d/projects`): one slide per open-source contribution in `data/openSource.ts`, with star counts from `/api/github-stars`. See `docs/adding-an-open-source-contribution.md`. Then a card for each entry in `data/projects.tsx` showing its latest commit, plus a "Most Recent Commit: web-portfolio" section. Commit data comes from `/api/github-commits`. See `docs/adding-a-project.md`.
 - **Resume** (`ResumeModal`): the PDF in an `<iframe>` floating over a blurred backdrop, with a download button.
 - **About** (`AboutModal`): content from `data/about.ts`.
 - **Fitness** (`FitnessModal`): the title plus the **Live Pulse** card (`LivePulseCard`), which fetches `/api/whoop` on open and shows one Whoop day's recovery % (coloured foam ≥67 / gold 34–66 / love ≤33), day strain (/21) and sleep performance %. Its footer links to Hevy (`https://hevy.com/user/adamp3008`). While loading, the card shows "—" and empty bars. If the request fails, only the Hevy link shows, centred.
