@@ -72,12 +72,15 @@ function PRList({ prs }: { prs: ContributedPR[] }) {
 export function OpenSourceSlide({
   contribution: c,
   stars,
+  peek,
 }: {
   contribution: OpenSourceContribution;
   stars: number | null | undefined;
+  /** Narrow to 88% on mobile so the next slide peeks in. Off when there's no next slide. */
+  peek: boolean;
 }) {
   return (
-    <div className="w-[88%] shrink-0 snap-start overflow-hidden rounded-lg border border-[var(--rp-highlight-med)] bg-[var(--rp-base)] sm:w-full">
+    <div className={`${peek ? "w-[88%] sm:w-full" : "w-full"} shrink-0 snap-start overflow-hidden rounded-lg border border-[var(--rp-highlight-med)] bg-[var(--rp-base)]`}>
       <div className="flex items-center justify-between gap-3 border-b border-[var(--rp-highlight-med)] bg-[var(--rp-overlay)] px-3 py-2">
         <a
           href={`https://github.com/${c.repo}`}

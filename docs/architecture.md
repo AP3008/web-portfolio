@@ -23,6 +23,8 @@ src/
       data/               Shared content: projects.tsx, openSource.ts, about.ts, resume.ts, chess.ts, socials.ts
     2d/                   2D site sections (TwoDLayout, Navigator, ProjectsSection,
                           SpotifyBox, ColourMatrix, LocationMap, WeatherTime, ...)
+      home-sections/      /2d home: HomeSections (selected Home section, ?section=, slide-in)
+                          and SectionSwitcher (tab row from sm up, terminal <select> below)
     open-source/          Open Source carousel shared by /2d/projects and the 3D projects modal
                           (OpenSourceCarousel, OpenSourceSlide, OpenSourceCarouselControls)
     PersonalSocialLinks.tsx

@@ -6,12 +6,9 @@ import { ROUTES } from "@/lib/constants";
 import { useTypingEffect } from "@/lib/useTypingEffect";
 import { PersonalSocialLinks } from "@/components/PersonalSocialLinks";
 import { TwoDLayout } from "./TwoDLayout";
-import { ProjectTriangle } from "./ProjectTriangle";
 import { InfoBar } from "./InfoBar";
 import { InfoSection } from "./InfoSection";
-import { WorkExperience } from "./WorkExperience";
-import { openSourceContributions } from "@/components/desk/data/openSource";
-import { OpenSourceCarousel } from "@/components/open-source/OpenSourceCarousel";
+import { HomeSections } from "./home-sections/HomeSections";
 
 const GREETING = "Hey! I'm Adam";
 const TYPING_SPEED_MS = 80;
@@ -84,55 +81,7 @@ export function TwoDExperience() {
 
       <InfoSection />
 
-      <WorkExperience />
-
-      {/* Featured Projects Section */}
-      <section className="flex flex-col items-center gap-8 px-4 py-16 sm:px-8 sm:py-24 md:px-16 lg:px-24">
-        {/* Header */}
-        <div className="flex w-full max-w-xl items-center justify-between gap-3">
-          <h2
-            className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl"
-            style={{ color: "var(--rp-text)" }}
-          >
-            Featured Projects
-          </h2>
-          <Link
-            href="/2d/projects"
-            className="rounded border px-3 py-1.5 text-center text-xs tracking-wider transition-all duration-200 sm:px-5 sm:py-2 sm:text-sm"
-            style={{
-              borderColor: "var(--rp-highlight-high)",
-              color: "var(--rp-subtle)",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "var(--rp-iris)";
-              e.currentTarget.style.color = "var(--rp-iris)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "var(--rp-highlight-high)";
-              e.currentTarget.style.color = "var(--rp-subtle)";
-            }}
-          >
-            VIEW ALL
-          </Link>
-        </div>
-
-        {/* Triangle flip cards */}
-        <ProjectTriangle />
-      </section>
-
-      {openSourceContributions.length > 0 && (
-        <section className="flex flex-col items-center gap-8 px-4 py-16 sm:px-8 sm:py-24 md:px-16 lg:px-24">
-          <div className="flex w-full max-w-xl flex-col gap-8">
-            <h2
-              className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl"
-              style={{ color: "var(--rp-text)" }}
-            >
-              Open Source
-            </h2>
-            <OpenSourceCarousel />
-          </div>
-        </section>
-      )}
+      <HomeSections />
 
       <section className="flex flex-col items-center gap-8 px-4 pb-16">
         {/* Learn more link */}
