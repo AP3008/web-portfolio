@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ROUTES } from "@/lib/constants";
 import { useIsDesktop } from "@/lib/device";
 import { useThemeStore } from "@/store/useThemeStore";
-import { ROSE_PINE_PALETTES } from "@/lib/themes";
+import { ROSE_PINE_PALETTES, rosePineCssVars } from "@/lib/themes";
 import { TransitionOverlay } from "./TransitionOverlay";
 import { Navigator } from "./Navigator";
 
@@ -30,24 +30,7 @@ export function TwoDLayout({
   const palette = useMemo(() => ROSE_PINE_PALETTES[variant], [variant]);
 
   const themeVars = useMemo(
-    () =>
-      ({
-        "--rp-base": palette.base,
-        "--rp-surface": palette.surface,
-        "--rp-overlay": palette.overlay,
-        "--rp-muted": palette.muted,
-        "--rp-subtle": palette.subtle,
-        "--rp-text": textColor,
-        "--rp-love": palette.love,
-        "--rp-gold": palette.gold,
-        "--rp-rose": palette.rose,
-        "--rp-pine": palette.pine,
-        "--rp-foam": palette.foam,
-        "--rp-iris": palette.iris,
-        "--rp-highlight-low": palette.highlightLow,
-        "--rp-highlight-med": palette.highlightMed,
-        "--rp-highlight-high": palette.highlightHigh,
-      }) as React.CSSProperties,
+    () => rosePineCssVars(palette, textColor),
     [palette, textColor]
   );
 

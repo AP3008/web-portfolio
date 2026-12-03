@@ -5,7 +5,9 @@ import { Modal } from "./Modal";
 import { projects } from "../data/projects";
 import { useTypingEffect } from "@/lib/useTypingEffect";
 import { useThemeStore } from "@/store/useThemeStore";
-import { ROSE_PINE_PALETTES } from "@/lib/themes";
+import { ROSE_PINE_PALETTES, rosePineCssVars } from "@/lib/themes";
+import { openSourceContributions } from "../data/openSource";
+import { OpenSourceCarousel } from "@/components/OpenSourceCarousel";
 import {
   GITHUB_ICON_PATH,
   DEVPOST_ICON_PATH,
@@ -91,6 +93,22 @@ export function ProjectPortalModal({ onClose }: ProjectPortalModalProps) {
   return (
     <Modal onClose={onClose}>
       <div className="flex flex-col gap-6">
+        {/* --rp-* only exists under 2D's .rose-pine wrapper, so the carousel gets them here */}
+        {openSourceContributions.length > 0 && (
+          <div
+            className="flex flex-col gap-4 border-b pb-6"
+            style={{
+              ...rosePineCssVars(palette, textColor),
+              borderColor: palette.highlightMed,
+            }}
+          >
+            <h2 className="text-2xl font-bold" style={{ color: textColor }}>
+              Open Source
+            </h2>
+            <OpenSourceCarousel />
+          </div>
+        )}
+
         {/* Title with typing effect */}
         <h2 className="text-3xl font-bold" style={{ color: textColor }}>
           {title}

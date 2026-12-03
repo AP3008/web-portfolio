@@ -7,7 +7,7 @@ import { DESKTOP_MIN_WIDTH, ROUTES } from "@/lib/constants";
 import { useIsDesktop } from "@/lib/device";
 import { useTypingEffect } from "@/lib/useTypingEffect";
 import { useThemeStore } from "@/store/useThemeStore";
-import { ROSE_PINE_PALETTES } from "@/lib/themes";
+import { ROSE_PINE_PALETTES, rosePineCssVars } from "@/lib/themes";
 import { PersonalSocialLinks } from "@/components/PersonalSocialLinks";
 import { ThemePicker } from "./ThemePicker";
 import { InfoBar } from "@/components/2d/InfoBar";
@@ -36,24 +36,7 @@ export function Gatekeeper() {
   }, [router]);
 
   const themeVars = useMemo(
-    () =>
-      ({
-        "--rp-base": palette.base,
-        "--rp-surface": palette.surface,
-        "--rp-overlay": palette.overlay,
-        "--rp-muted": palette.muted,
-        "--rp-subtle": palette.subtle,
-        "--rp-text": textColor,
-        "--rp-love": palette.love,
-        "--rp-gold": palette.gold,
-        "--rp-rose": palette.rose,
-        "--rp-pine": palette.pine,
-        "--rp-foam": palette.foam,
-        "--rp-iris": palette.iris,
-        "--rp-highlight-low": palette.highlightLow,
-        "--rp-highlight-med": palette.highlightMed,
-        "--rp-highlight-high": palette.highlightHigh,
-      }) as React.CSSProperties,
+    () => rosePineCssVars(palette, textColor),
     [palette, textColor]
   );
 
