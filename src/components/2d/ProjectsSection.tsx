@@ -61,7 +61,7 @@ export function ProjectsSection() {
             className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl"
             style={{ color: "var(--rp-text)" }}
           >
-            Open Source
+            Open Source Contributions
           </h3>
           <OpenSourceCarousel />
         </div>

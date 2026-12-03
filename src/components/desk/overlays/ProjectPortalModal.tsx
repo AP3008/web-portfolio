@@ -115,7 +115,7 @@ export function ProjectPortalModal({ onClose }: ProjectPortalModalProps) {
             }}
           >
             <h3 className="text-2xl font-bold" style={{ color: textColor }}>
-              Open Source
+              Open Source Contributions
             </h3>
             <OpenSourceCarousel />
           </div>

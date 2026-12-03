@@ -127,7 +127,7 @@ export function TwoDExperience() {
               className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl"
               style={{ color: "var(--rp-text)" }}
             >
-              Open Source
+              Open Source Contributions
             </h2>
             <OpenSourceCarousel />
           </div>

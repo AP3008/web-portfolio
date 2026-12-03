@@ -35,7 +35,7 @@ _Avoid_: PR (alone), commit
 ### 2D home
 
 **Home section**:
-One of the three parts of the 2D home page that take turns in the same spot: Work Experience, Featured Projects and Open Source. Only one shows at a time, and the visitor stays on the same page.
+One of the three parts of the 2D home page that take turns in the same spot: Work Experience, Featured Projects and Open Source Contributions. Only one shows at a time, and the visitor stays on the same page.
 _Avoid_: tab, page, panel
 
 **Section switcher**:
