@@ -31,3 +31,13 @@ _Avoid_: OSS project, contribution card
 **Contributed PR**:
 One merged pull request Adam authored in an open-source contribution's repo, with its title and a note on what he changed. Only merged PRs are listed.
 _Avoid_: PR (alone), commit
+
+### 2D home
+
+**Home section**:
+One of the three parts of the 2D home page that take turns in the same spot: Work Experience, Featured Projects and Open Source. Only one shows at a time, and the visitor stays on the same page.
+_Avoid_: tab, page, panel
+
+**Section switcher**:
+The row of headers on the 2D home page that picks which Home section is showing.
+_Avoid_: tabs, nav, navbar
