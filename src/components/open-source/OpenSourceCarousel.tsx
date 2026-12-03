@@ -82,15 +82,17 @@ export function OpenSourceCarousel() {
         style={{ scrollbarWidth: "none" }}
       >
         {openSourceContributions.map((c) => (
-          <OpenSourceSlide key={c.repo} contribution={c} stars={stars[c.repo]} />
+          <OpenSourceSlide key={c.repo} contribution={c} stars={stars[c.repo]} peek={count > 1} />
         ))}
       </div>
-      <OpenSourceCarouselControls
-        labels={labels}
-        index={index}
-        onSelect={goTo}
-        onStep={step}
-      />
+      {count > 1 && (
+        <OpenSourceCarouselControls
+          labels={labels}
+          index={index}
+          onSelect={goTo}
+          onStep={step}
+        />
+      )}
     </div>
   );
 }
