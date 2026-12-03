@@ -24,7 +24,7 @@ openSourceContribution({
 
 ### New contributed PR in an existing contribution
 
-Append `{ url, title, contribution }` to that contribution's `prs`. Don't add a second entry for the same repo.
+Add `{ url, title, contribution }` to that contribution's `prs`, at the position it should show (see Order). Don't add a second entry for the same repo.
 
 ## Order
 
