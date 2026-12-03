@@ -13,10 +13,13 @@ const labels = openSourceContributions.map((c) => c.repo);
 /**
  * Swipeable carousel of open-source contributions, one terminal-window slide each.
  * Reads `var(--rp-*)`, so it must sit under an element that sets them (see `rosePineCssVars`).
+ * Callers hide their whole section (heading included) when `openSourceContributions` is empty.
  */
 export function OpenSourceCarousel() {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  // Slide a smooth scroll is heading to, so quick repeat clicks step from it, not the stale index.
+  const target = useRef<number | null>(null);
   const [stars, setStars] = useState<Record<string, number | null>>({});
 
   useEffect(() => {
@@ -27,7 +30,6 @@ export function OpenSourceCarousel() {
   }, []);
 
   const count = openSourceContributions.length;
-  if (count === 0) return null;
 
   const stride = () => {
     const first = track.current?.children[0] as HTMLElement | undefined;
@@ -35,15 +37,24 @@ export function OpenSourceCarousel() {
   };
 
   const goTo = (i: number) => {
+    target.current = i;
     track.current?.scrollTo({ left: i * stride(), behavior: "smooth" });
   };
 
-  const step = (dir: -1 | 1) => goTo((index + dir + count) % count);
+  const step = (dir: -1 | 1) => goTo(((target.current ?? index) + dir + count) % count);
 
   const onScroll = () => {
     const s = stride();
-    if (s && track.current) {
-      setIndex(Math.min(count - 1, Math.round(track.current.scrollLeft / s)));
+    const t = track.current;
+    if (!s || !t) return;
+    setIndex(Math.min(count - 1, Math.round(t.scrollLeft / s)));
+    // On mobile the last (88%-wide) slide can't scroll to its own offset, so "arrived" there means the end.
+    const atEnd = t.scrollLeft >= t.scrollWidth - t.clientWidth - 2;
+    const arrived =
+      target.current !== null &&
+      (Math.abs(t.scrollLeft - target.current * s) < 2 || (atEnd && target.current === count - 1));
+    if (arrived) {
+      target.current = null;
     }
   };
 
@@ -65,6 +76,8 @@ export function OpenSourceCarousel() {
       <div
         ref={track}
         onScroll={onScroll}
+        onTouchStart={() => (target.current = null)}
+        onWheel={() => (target.current = null)}
         className="flex snap-x snap-mandatory gap-3 overflow-x-auto text-xs sm:text-sm"
         style={{ scrollbarWidth: "none" }}
       >

@@ -8,7 +8,7 @@ import {
 } from "@/components/desk/data/socials";
 import type { CommitData } from "@/app/api/github-commits/route";
 import { openSourceContributions } from "@/components/desk/data/openSource";
-import { OpenSourceCarousel } from "@/components/OpenSourceCarousel";
+import { OpenSourceCarousel } from "@/components/open-source/OpenSourceCarousel";
 import { InfoBar } from "./InfoBar";
 
 export function ProjectsSection() {
@@ -49,7 +49,7 @@ export function ProjectsSection() {
       className="flex min-h-screen flex-col items-center gap-8 px-4 py-16 sm:px-8 sm:py-24 md:px-16 lg:px-24"
     >
       {openSourceContributions.length > 0 && (
-        <div className="flex w-full max-w-3xl flex-col items-center gap-8">
+        <div className="mb-8 flex w-full max-w-3xl flex-col items-center gap-8">
           <h2
             className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl"
             style={{ color: "var(--rp-text)" }}
@@ -61,7 +61,7 @@ export function ProjectsSection() {
       )}
 
       <h2
-        className="mt-8 text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl"
+        className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl"
         style={{ color: "var(--rp-text)" }}
       >
         All Projects

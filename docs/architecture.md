@@ -20,9 +20,11 @@ src/
       DeskExperience.tsx  3D orchestrator (canvas + overlays)
       overlays/           DOM overlays: Modal, ModalManager, HoverHUD, TerminalOverlay,
                           ExitOverlay and one *Modal.tsx per modal type
-      data/               Shared content: projects.tsx, about.ts, resume.ts, chess.ts, socials.ts
+      data/               Shared content: projects.tsx, openSource.ts, about.ts, resume.ts, chess.ts, socials.ts
     2d/                   2D site sections (TwoDLayout, Navigator, ProjectsSection,
                           SpotifyBox, ColourMatrix, LocationMap, WeatherTime, ...)
+    open-source/          Open Source carousel shared by /2d/projects and the 3D projects modal
+                          (OpenSourceCarousel, OpenSourceSlide, OpenSourceCarouselControls)
     PersonalSocialLinks.tsx
   store/
     usePortfolioStore.ts  3D scene + interaction state
