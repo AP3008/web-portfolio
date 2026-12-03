@@ -8,9 +8,7 @@ export interface HomeSection {
   path: string;
 }
 
-const MONO = { fontFamily: "'JetBrains Mono', monospace" };
-
-export const tabId = (id: string) => `home-tab-${id}`;
+const tabId = (id: string) => `home-tab-${id}`;
 export const panelId = (id: string) => `home-panel-${id}`;
 
 /** Picks the Home section: a tab row from sm up, a terminal-prompt <select> below it. */
@@ -38,7 +36,6 @@ export function SectionSwitcher({
     <>
       <label
         className="flex w-full items-center gap-2 rounded-md border border-(--rp-highlight-med) bg-(--rp-surface) px-3 py-2 text-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--rp-iris) sm:hidden"
-        style={MONO}
       >
         <span className="text-(--rp-foam)">$</span>
         <span className="text-(--rp-subtle)">cd</span>
@@ -64,7 +61,6 @@ export function SectionSwitcher({
         aria-label="Home sections"
         onKeyDown={onKeyDown}
         className="mx-auto hidden w-fit flex-wrap justify-center gap-x-6 gap-y-2 sm:flex lg:gap-x-8"
-        style={MONO}
       >
         {sections.map((s, i) => {
           const selected = i === active;
