@@ -62,4 +62,15 @@ export const openSourceContributions: OpenSourceContribution[] = assertUnique([
       },
     ],
   }),
+  openSourceContribution({
+	repo: "lingdojo/kana-dojo",
+	description: "Aesthetic, minimalist platform for learning Japanese inspired by Duolingo and Monkeytype, built with Next.js and sponsored by Vercel.",
+	prs:[
+	  {
+		url: "https://github.com/lingdojo/kana-dojo/pull/35033",
+		title: "feat(content): added new japanese idiom",
+		contribution: "Added the Japanese idiom, as requested in the linked issue.",
+	   },
+	],
+  }),
 ]);
