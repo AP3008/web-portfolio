@@ -60,6 +60,11 @@ export const openSourceContributions: OpenSourceContribution[] = assertUnique([
         contribution:
           "Stopped Enter from submitting the form mid-composition, so IME users (Chinese, Japanese, Korean) can confirm their text first.",
       },
+	  {
+		url: "https://github.com/shuxiachai/academic-commercialization-agent/pull/729",
+		title: "Clear passwords from the admin console when its dialogs close",
+		contribution: "The admin console now clears both the admin's own password and a reset's temporary password whenever their dialog closes, including on Escape and Cancel, not only when Done is clicked."
+	  },
     ],
   }),
 ]);
