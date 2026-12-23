@@ -19,6 +19,7 @@ const PROJECT_REPOS = [
   "AP3008/School-Projects",
   "AP3008/Autonomy",
   "ejo6/USplat-Engine",
+  "AP3008/hackathon-skills",
 ];
 const WEB_PORTFOLIO_REPO = "AP3008/web-portfolio";
 

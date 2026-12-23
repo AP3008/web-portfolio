@@ -91,6 +91,15 @@ export const projects: Project[] = [
     repoName: "Autonomy",
     devpostUrl: "https://devpost.com/software/autonomy-v01xrt",
   },
+{
+  id: "hackathon-skills", 
+  title: "hackathon-skills",
+  description: "Skills that I use to build out projects for hackathons.", // string or JSX
+  subtitle: "",
+  techStack: ["Skills", "Bash", "Coding Agents", "Claude Code Plugin"],
+  repoOwner: "AP3008",
+  repoName: "hackathon-skills",
+},
   {
     id: "reflecta",
     title: "Reflecta",
