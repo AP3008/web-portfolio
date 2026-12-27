@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { ROUTES } from "@/lib/constants";
-import { openSourceContributions } from "@/components/desk/data/openSource";
+import { openSourceContributions } from "@/content/openSource";
 import { OpenSourceCarousel } from "@/components/open-source/OpenSourceCarousel";
 import { WorkExperience } from "../WorkExperience";
 import { ProjectTriangle } from "../ProjectTriangle";

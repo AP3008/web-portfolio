@@ -2,16 +2,16 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { Modal } from "./Modal";
-import { projects } from "../data/projects";
+import { projects } from "@/content/projects";
 import { useTypingEffect } from "@/lib/useTypingEffect";
 import { useThemeStore } from "@/store/useThemeStore";
 import { ROSE_PINE_PALETTES, rosePineCssVars } from "@/lib/themes";
-import { openSourceContributions } from "../data/openSource";
+import { openSourceContributions } from "@/content/openSource";
 import { OpenSourceCarousel } from "@/components/open-source/OpenSourceCarousel";
 import {
   GITHUB_ICON_PATH,
   DEVPOST_ICON_PATH,
-} from "../data/socials";
+} from "@/content/socials";
 import type { CommitData } from "@/app/api/github-commits/route";
 
 interface ProjectPortalModalProps {
@@ -184,6 +184,7 @@ export function ProjectPortalModal({ onClose }: ProjectPortalModalProps) {
                 className="text-base mb-2 leading-relaxed"
                 style={{ color: palette.subtle }}
               >
+                {project.quote && <em>{project.quote}{" "}</em>}
                 {project.description}
               </p>
 

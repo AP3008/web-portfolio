@@ -2,44 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { aboutData } from "@/components/desk/data/about";
+import { BioLine } from "@/components/BioLine";
+import { aboutData } from "@/content/about";
 import { InfoBar } from "./InfoBar";
-
-const BIO_LINKS: Record<string, { label: string; url: string }> = {
-  "{western}": { label: "Western University", url: "https://www.uwo.ca/index.html" },
-  "{savify}": { label: "Savify", url: "https://savify.ca" },
-  "{janus}": { label: "Janus", url: "https://github.com/AP3008/Janus" },
-  "{genaigenesis}": { label: "GenAIGenesis 2026", url: "https://devpost.com/software/janus-u9e3cl" },
-  "{ignitionhacks}": { label: "Ignition Hacks V7", url: "https://www.ignitionhacks.org/" },
-};
-
-function renderBioLine(text: string) {
-  const tokenPattern = /(\{western\}|\{savify\}|\{janus\}|\{genaigenesis\}|\{ignitionhacks\})/g;
-  const parts = text.split(tokenPattern);
-
-  return (
-    <>
-      {parts.map((part, i) => {
-        const link = BIO_LINKS[part];
-        if (link) {
-          return (
-            <a
-              key={i}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-1 underline-offset-2 hover:decoration-2"
-              style={{ color: "var(--rp-foam)" }}
-            >
-              {link.label}
-            </a>
-          );
-        }
-        return <span key={i}>{part}</span>;
-      })}
-    </>
-  );
-}
 
 export function AboutSection() {
   return (
@@ -58,7 +23,7 @@ export function AboutSection() {
         <div className="flex shrink-0 flex-col items-center gap-4">
           <Image
             src="/adam_aboutme.png"
-            alt="Adam Porbanderwalla"
+            alt={aboutData.name}
             width={160}
             height={160}
             className="rounded-full border-2 object-cover"
@@ -80,7 +45,7 @@ export function AboutSection() {
               className="text-sm leading-relaxed sm:text-base md:text-lg"
               style={{ color: "var(--rp-subtle)" }}
             >
-              {renderBioLine(paragraph)}
+              <BioLine text={paragraph} />
             </p>
           ))}
 

@@ -1,3 +1,4 @@
+import { name, summary } from "@/content/profile";
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -22,8 +23,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Adam Porbanderwalla | Portfolio",
-  description: "Interactive 3D developer portfolio",
+  title: `${name} | Portfolio`,
+  description: summary,
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",

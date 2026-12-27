@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { unstable_cache } from "next/cache";
-import { openSourceContributions } from "@/components/desk/data/openSource";
+import { openSourceContributions } from "@/content/openSource";
 
 export const revalidate = 3600;
 

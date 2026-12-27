@@ -60,17 +60,23 @@ export const openSourceContributions: OpenSourceContribution[] = assertUnique([
         contribution:
           "Stopped Enter from submitting the form mid-composition, so IME users (Chinese, Japanese, Korean) can confirm their text first.",
       },
-    ],
-  }),
-  openSourceContribution({
-	repo: "lingdojo/kana-dojo",
-	description: "Aesthetic, minimalist platform for learning Japanese inspired by Duolingo and Monkeytype, built with Next.js and sponsored by Vercel.",
-	prs:[
 	  {
-		url: "https://github.com/lingdojo/kana-dojo/pull/35033",
-		title: "feat(content): added new japanese idiom",
-		contribution: "Added the Japanese idiom, as requested in the linked issue.",
-	   },
-	],
-  }),
+		url: "https://github.com/shuxiachai/academic-commercialization-agent/pull/729",
+		title: "Clear passwords from the admin console when its dialogs close",
+		contribution: "The admin console now clears both the admin's own password and a reset's temporary password whenever their dialog closes, including on Escape and Cancel, not only when Done is clicked."
+	  },
+    ],
+  },
+  ),
+  openSourceContribution({
+	  repo: "lingdojo/kana-dojo",
+	  description: "Aesthetic, minimalist platform for learning Japanese inspired by Duolingo and Monkeytype, built with Next.js and sponsored by Vercel.",
+	  prs: [
+		{
+			url: "https://github.com/lingdojo/kana-dojo/pull/35033",
+			title: "feat(content): added new japanese idiom",
+			contribution: "Added the Japanese idiom.",
+		},
+	  ],
+  },)
 ]);

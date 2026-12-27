@@ -1,15 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { projects, type Project } from "@/components/desk/data/projects";
+import { featuredIds, projects, type Project } from "@/content/projects";
 import {
   GITHUB_ICON_PATH,
   DEVPOST_ICON_PATH,
-} from "@/components/desk/data/socials";
+} from "@/content/socials";
 import type { CommitData } from "@/app/api/github-commits/route";
-
-// Define the triangle order: top, bottom-left, bottom-right
-const TRIANGLE_ORDER = ["janus", "findmyprof", "usplat-engine"] as const;
 
 function FlipCard({
   project,
@@ -146,6 +143,7 @@ function FlipCard({
             className="text-sm leading-relaxed sm:text-base"
             style={{ color: "var(--rp-subtle)" }}
           >
+            {project.quote && <em>{project.quote}{" "}</em>}
             {project.description}
           </p>
 
@@ -221,7 +219,7 @@ function FlipCard({
 }
 
 export function ProjectTriangle() {
-  const [revealedId, setRevealedId] = useState<string>("janus");
+  const [revealedId, setRevealedId] = useState<string>(featuredIds[0]);
   const [latestByRepo, setLatestByRepo] = useState<Record<string, CommitData>>(
     {}
   );
@@ -235,7 +233,7 @@ export function ProjectTriangle() {
       .catch(() => {});
   }, []);
 
-  const orderedProjects = TRIANGLE_ORDER.map(
+  const orderedProjects = featuredIds.map(
     (id) => projects.find((p) => p.id === id)!
   );
 

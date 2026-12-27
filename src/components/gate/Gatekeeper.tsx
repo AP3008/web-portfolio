@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { PortfolioDirectory } from "@/components/PortfolioDirectory";
 import { useRouter } from "next/navigation";
 import { DESKTOP_MIN_WIDTH, ROUTES } from "@/lib/constants";
 import { useIsDesktop } from "@/lib/device";
@@ -11,10 +12,9 @@ import { ROSE_PINE_PALETTES, rosePineCssVars } from "@/lib/themes";
 import { PersonalSocialLinks } from "@/components/PersonalSocialLinks";
 import { ThemePicker } from "./ThemePicker";
 import { InfoBar } from "@/components/2d/InfoBar";
+import { name, tagline } from "@/content/profile";
 
 type HoveredSide = "left" | "right" | null;
-
-const FULL_NAME = "Adam Porbanderwalla";
 const TYPING_SPEED_MS = 80;
 
 export function Gatekeeper() {
@@ -27,7 +27,7 @@ export function Gatekeeper() {
 
   const palette = useMemo(() => ROSE_PINE_PALETTES[variant], [variant]);
 
-  const displayed = useTypingEffect(FULL_NAME, TYPING_SPEED_MS);
+  const displayed = useTypingEffect(name, TYPING_SPEED_MS);
 
   useEffect(() => {
     if (window.innerWidth >= DESKTOP_MIN_WIDTH) return;
@@ -40,7 +40,7 @@ export function Gatekeeper() {
     [palette, textColor]
   );
 
-  if (!isDesktop) return null;
+  if (!isDesktop) return <PortfolioDirectory />;
 
   return (
     <div
@@ -75,7 +75,7 @@ export function Gatekeeper() {
             className="text-base tracking-wide sm:text-lg md:text-xl"
             style={{ color: "var(--rp-iris)" }}
           >
-            Full-Stack Developer | Studying Computer Science
+            {tagline}
           </p>
           <PersonalSocialLinks align="center" />
         </div>

@@ -1,16 +1,15 @@
 # Adding a project
 
-A project shows up in the 2D `ProjectsSection` and `ProjectTriangle` and in the 3D projects modal. You need to edit two files.
-
-## 1. `src/components/desk/data/projects.tsx`
+Edit only `src/content/projects.ts`. Each personal project appears on `/2d/projects`, in the 3D projects modal, in the projects Markdown and full portfolio, and in the projects JSON-LD. The GitHub commits API derives its repository list from this array.
 
 Add an entry to `projects` (they display in array order):
 
-```tsx
+```ts
 {
   id: "my-project",            // unique kebab-case
   title: "My Project",
-  description: "What it does", // string or JSX
+  quote: "Optional opening quotation", // optional, italic on the site
+  description: "What it does",
   subtitle: "Built for X | 2026",
   award: "1st place",          // optional
   techStack: ["Go", "React"],
@@ -20,10 +19,8 @@ Add an entry to `projects` (they display in array order):
 },
 ```
 
-For a rich description, use a JSX fragment: `<><em>&quot;Quote&quot;</em>{" "}text</>`.
+Keep descriptions in plain text. The optional quote precedes the description. Keep IDs stable. The biography links to Janus by ID and uses its Devpost URL.
 
-## 2. `src/app/api/github-commits/route.ts`
+Only three projects appear in the featured triangle on `/2d`. Edit `featuredIds` in the same file to choose the top, bottom-left and bottom-right cards.
 
-Add `"owner/repo-name"` to `PROJECT_REPOS`. After that, the card fetches its latest commit automatically.
-
-`ProjectsSection.tsx` equalises card heights for you.
+Follow [Editing content](editing-content.md) to verify the change.
