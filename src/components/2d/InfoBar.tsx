@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useThemeStore } from "@/store/useThemeStore";
 import { useBrowseTimerStore } from "@/store/useBrowseTimerStore";
-import { socialLinks } from "@/components/desk/data/socials";
+import { socialLinks } from "@/content/socials";
 import { SpotifyBox } from "./SpotifyBox";
 
 const DISPLAY_SOCIALS = ["GitHub", "LinkedIn", "Instagram"];

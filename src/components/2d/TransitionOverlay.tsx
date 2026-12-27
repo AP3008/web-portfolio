@@ -27,7 +27,7 @@ export function TransitionOverlay({ color }: TransitionOverlayProps) {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-50"
+      className="fixed inset-0 z-50 [@media(scripting:none)]:hidden"
       style={{
         background: color,
         clipPath: "inset(0 0 0 0)",

@@ -1,0 +1,10 @@
+export const site = "https://ap3008.dev";
+export const name = "Adam Porbanderwalla";
+export const role = "Full-Stack Developer";
+export const greeting = `Hey! I'm ${name.split(" ")[0]}`;
+export const subject = "Computer Science";
+export const university = { label: "Western University", short: "Western", url: "https://www.uwo.ca/index.html" };
+export const employer = { label: "Savify", url: "https://savify.ca" };
+export const tagline = `${role} | Studying ${subject}`;
+export const summary = `${role} studying ${subject} at ${university.label} and working at ${employer.label}.`;
+export const deskDescription = "Explore my interactive 3D desk on desktop, or follow the links below to read my portfolio.";

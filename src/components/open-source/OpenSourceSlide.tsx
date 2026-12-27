@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type {
   ContributedPR,
   OpenSourceContribution,
-} from "@/components/desk/data/openSource";
+} from "@/content/openSource";
 
 /** More contributed PRs than this scroll inside a capped box. */
 const VISIBLE_PRS = 3;

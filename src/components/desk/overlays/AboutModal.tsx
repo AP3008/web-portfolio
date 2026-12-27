@@ -2,52 +2,14 @@
 
 import { useMemo } from "react";
 import { Modal } from "./Modal";
-import { aboutData } from "../data/about";
+import { BioLine } from "@/components/BioLine";
+import { aboutData } from "@/content/about";
 import { useTypingEffect } from "@/lib/useTypingEffect";
 import { useThemeStore } from "@/store/useThemeStore";
 import { ROSE_PINE_PALETTES } from "@/lib/themes";
 
 interface AboutModalProps {
   onClose: () => void;
-}
-
-const BIO_LINKS: Record<string, { label: string; url: string }> = {
-  "{western}": { label: "Western University", url: "https://www.uwo.ca/index.html" },
-  "{savify}": { label: "Savify", url: "https://savify.ca" },
-  "{janus}": { label: "Janus", url: "https://github.com/AP3008/Janus" },
-  "{genaigenesis}": { label: "GenAIGenesis 2026", url: "https://devpost.com/software/janus-u9e3cl" },
-  "{ignitionhacks}": { label: "Ignition Hacks V7", url: "https://www.ignitionhacks.org/" },
-};
-
-function renderBioLine(
-  text: string,
-  palette: (typeof ROSE_PINE_PALETTES)[keyof typeof ROSE_PINE_PALETTES]
-) {
-  const tokenPattern = /(\{western\}|\{savify\}|\{janus\}|\{genaigenesis\}|\{ignitionhacks\})/g;
-  const parts = text.split(tokenPattern);
-
-  return (
-    <>
-      {parts.map((part, i) => {
-        const link = BIO_LINKS[part];
-        if (link) {
-          return (
-            <a
-              key={i}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-1 underline-offset-2 hover:decoration-2"
-              style={{ color: palette.foam }}
-            >
-              {link.label}
-            </a>
-          );
-        }
-        return <span key={i}>{part}</span>;
-      })}
-    </>
-  );
 }
 
 export function AboutModal({ onClose }: AboutModalProps) {
@@ -75,7 +37,7 @@ export function AboutModal({ onClose }: AboutModalProps) {
         <div className="flex items-center gap-6">
           <img
             src="/adam_drawing.png"
-            alt="Adam Porbanderwalla"
+            alt={aboutData.name}
             className="w-36 h-36 rounded-full object-cover border-2"
             style={{ borderColor: palette.highlightMed }}
           />
@@ -92,7 +54,7 @@ export function AboutModal({ onClose }: AboutModalProps) {
               className="text-lg leading-relaxed"
               style={{ color: palette.subtle }}
             >
-              {renderBioLine(paragraph, palette)}
+              <BioLine text={paragraph} color={palette.foam} />
             </p>
           ))}
         </div>

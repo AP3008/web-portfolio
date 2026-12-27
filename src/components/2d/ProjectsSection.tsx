@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { projects } from "@/components/desk/data/projects";
+import { projects } from "@/content/projects";
 import {
   GITHUB_ICON_PATH,
   DEVPOST_ICON_PATH,
-} from "@/components/desk/data/socials";
+} from "@/content/socials";
 import type { CommitData } from "@/app/api/github-commits/route";
-import { openSourceContributions } from "@/components/desk/data/openSource";
+import { openSourceContributions } from "@/content/openSource";
 import { OpenSourceCarousel } from "@/components/open-source/OpenSourceCarousel";
 import { InfoBar } from "./InfoBar";
 
@@ -15,10 +15,10 @@ export function ProjectsSection() {
   const [latestByRepo, setLatestByRepo] = useState<Record<string, CommitData>>(
     {}
   );
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
 
   const equalizeHeights = useCallback(() => {
-    const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[];
+    const cards = cardRefs.current.filter(Boolean) as HTMLElement[];
     // Reset to auto so we can measure natural heights
     cards.forEach((card) => (card.style.height = "auto"));
     const maxHeight = Math.max(...cards.map((card) => card.offsetHeight));
@@ -75,7 +75,7 @@ export function ProjectsSection() {
             : undefined;
 
           return (
-            <div
+            <article
               key={project.id}
               ref={(el) => { cardRefs.current[i] = el; }}
               className="flex h-full flex-col gap-3 rounded-xl border p-4 sm:gap-4 sm:p-6 lg:p-7"
@@ -113,6 +113,7 @@ export function ProjectsSection() {
                 <div className="flex shrink-0 items-center gap-2">
                   {hasRepo && (
                     <a
+                      aria-label={`${project.title} on GitHub`}
                       href={`https://github.com/${project.repoOwner}/${project.repoName}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -129,6 +130,7 @@ export function ProjectsSection() {
                   )}
                   {project.devpostUrl && (
                     <a
+                      aria-label={`${project.title} on Devpost`}
                       href={project.devpostUrl}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -151,6 +153,7 @@ export function ProjectsSection() {
                 className="text-sm leading-relaxed sm:text-base"
                 style={{ color: "var(--rp-subtle)" }}
               >
+                {project.quote && <em>{project.quote}{" "}</em>}
                 {project.description}
               </p>
 
@@ -219,7 +222,7 @@ export function ProjectsSection() {
                   </span>
                 </div>
               )}
-            </div>
+            </article>
           );
         })}
       </div>

@@ -1,26 +1,7 @@
 import { NextResponse } from "next/server";
+import { projects } from "@/content/projects";
 
-const PROJECT_REPOS = [
-  "AP3008/Janus",
-  "garv130/FindMyProf",
-  "adit1110/Reflecta",
-  "AP3008/Learning-To-Fly",
-  "AP3008/Bookey",
-  "AP3008/UWO-H4H-Webpage",
-  "AP3008/CityScope",
-  "lblommesteyn/wds-reciepts",
-  "AP3008/accountability",
-  "AP3008/web-portfolio",
-  "AP3008/Theia",
-  "AP3008/Duolingo-Streak",
-  "AP3008/BMO",
-  "AP3008/dataquest26",
-  "AP3008/web-portfolio-api",
-  "AP3008/School-Projects",
-  "AP3008/Autonomy",
-  "ejo6/USplat-Engine",
-  "AP3008/hackathon-skills",
-];
+const PROJECT_REPOS = projects.map((p) => `${p.repoOwner}/${p.repoName}`);
 const WEB_PORTFOLIO_REPO = "AP3008/web-portfolio";
 
 export const revalidate = 3600;

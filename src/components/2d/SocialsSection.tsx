@@ -1,6 +1,6 @@
 "use client";
 
-import { socialLinks } from "@/components/desk/data/socials";
+import { socialLinks } from "@/content/socials";
 import { InfoBar } from "./InfoBar";
 
 export function SocialsSection() {

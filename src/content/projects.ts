@@ -1,9 +1,8 @@
-import type { ReactNode } from "react";
-
 export interface Project {
   id: string;
   title: string;
-  description: ReactNode;
+  description: string;
+  quote?: string;
   subtitle: string;
   award?: string;
   techStack: string[];
@@ -91,15 +90,15 @@ export const projects: Project[] = [
     repoName: "Autonomy",
     devpostUrl: "https://devpost.com/software/autonomy-v01xrt",
   },
-{
-  id: "hackathon-skills", 
-  title: "hackathon-skills",
-  description: "Skills that I use to build out projects for hackathons.", // string or JSX
-  subtitle: "",
-  techStack: ["Skills", "Bash", "Coding Agents", "Claude Code Plugin"],
-  repoOwner: "AP3008",
-  repoName: "hackathon-skills",
-},
+  {
+    id: "hackathon-skills",
+    title: "hackathon-skills",
+    description: "Skills that I use to build out projects for hackathons.",
+    subtitle: "",
+    techStack: ["Skills", "Bash", "Coding Agents", "Claude Code Plugin"],
+    repoOwner: "AP3008",
+    repoName: "hackathon-skills",
+  },
   {
     id: "reflecta",
     title: "Reflecta",
@@ -192,12 +191,8 @@ export const projects: Project[] = [
   {
     id: "theia",
     title: "Theia",
-    description: (
-      <>
-        <em>&quot;Theia was regarded as the goddess from which all files proceeded&quot;</em>{" "}
-        A TUI File explorer built in Go
-      </>
-    ),
+    quote: '"Theia was regarded as the goddess from which all files proceeded"',
+    description: "A TUI File explorer built in Go",
     subtitle: "",
     techStack: ["Golang", "Charm Bracelet", "TUI", "OS"],
     repoOwner: "AP3008",
@@ -261,3 +256,5 @@ export const projects: Project[] = [
     repoName: "School-Projects",
   },
 ];
+
+export const featuredIds = ["janus", "findmyprof", "usplat-engine"] as const;
