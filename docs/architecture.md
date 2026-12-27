@@ -11,7 +11,13 @@ src/
     3d/page.tsx           3D desk route (wrapped in DesktopGuard)
     2d/                   2D site: page.tsx, about/, projects/, socials/
     api/                  Server routes, see docs/api.md
+    llms.txt/, llms-full.txt/  Static Markdown documents
+    robots.ts, sitemap.ts     Crawler discovery
+  content/                Profile, bio, experience, projects, open source, résumé and socials
+  proxy.ts                Markdown negotiation for the six portfolio routes
   components/
+    PortfolioDirectory.tsx    Initial HTML for / and /3d
+    BioLine.tsx, JsonLd.tsx   Biography links and structured data
     gate/                 Gatekeeper, DesktopGuard, TerminalLoader, ThemePicker
     three/                WebGL only: CanvasRoot, SceneRoot, DeskModel, RoomModel,
                           Interactables, objects/InteractableObject,
@@ -20,12 +26,12 @@ src/
       DeskExperience.tsx  3D orchestrator (canvas + overlays)
       overlays/           DOM overlays: Modal, ModalManager, HoverHUD, TerminalOverlay,
                           ExitOverlay and one *Modal.tsx per modal type
-      data/               Shared content: projects.tsx, openSource.ts, about.ts, resume.ts, chess.ts, socials.ts
+      data/               Desk-specific chess puzzle (chess.ts)
     2d/                   2D site sections (TwoDLayout, Navigator, ProjectsSection,
-                          SpotifyBox, ColourMatrix, LocationMap, WeatherTime, ...)
+                          SpotifyBox, ColourMatrix, LocationMap, InfoSection, ...)
       home-sections/      /2d home: HomeSections (selected Home section, ?section=, slide-in)
                           and SectionSwitcher (tab row from sm up, terminal <select> below)
-    open-source/          Open Source carousel shared by /2d/projects and the 3D projects modal
+    open-source/          Open Source carousel shared by /2d, /2d/projects and the 3D projects modal
                           (OpenSourceCarousel, OpenSourceSlide, OpenSourceCarouselControls)
     PersonalSocialLinks.tsx
   store/
@@ -34,6 +40,7 @@ src/
     useSpotifyStore.ts    Now-playing fetch state (fetches once)
     useBrowseTimerStore.ts  Total browse time (persisted)
   lib/
+    portfolioMarkdown.ts  Markdown generated from shared content
     constants.ts          DeskObjectId, ModalType, ScenePhase, DESK_OBJECTS, ROUTES,
                           DURATIONS, ASSETS, DESKTOP_MIN_WIDTH
     themes.ts             Palettes + text colour options
@@ -46,6 +53,12 @@ public/
   chess_pieces/           Chess piece images
   Adam-Porbanderwalla-Resume.pdf
 ```
+
+## Reading the site without JavaScript
+
+The initial HTML on `/` and `/3d` contains a short profile and a directory. Once JavaScript determines the viewport, desktop visitors get the interactive experience and mobile visitors go to `/2d`. The 2D routes serve their content directly. The transition overlay stays hidden with scripting disabled.
+
+The homepage includes Person JSON-LD. The projects page includes an ItemList of SoftwareSourceCode entries. Both come from the same content as the UI. See [Editing content](editing-content.md) for the file map, Markdown and checks.
 
 ## 3D state (`usePortfolioStore`)
 

@@ -4,7 +4,7 @@
 
 | Route | Method | Does | Cache |
 | --- | --- | --- | --- |
-| `/api/github-commits` | GET | The latest commit (message, SHA, additions/deletions) for every repo in `PROJECT_REPOS`, plus the 3 most recent `AP3008/web-portfolio` commits | `revalidate = 3600`, `s-maxage=3600` |
+| `/api/github-commits` | GET | The latest commit (message, SHA, additions/deletions) for every repo derived from `src/content/projects.ts`, plus the 3 most recent `AP3008/web-portfolio` commits | `revalidate = 3600`, `s-maxage=3600` |
 | `/api/github-stars` | GET | `{ stars: Record<"owner/name", number \| null> }` for every repo in `openSourceContributions`. Always 200. A failed refresh keeps the last good count; a cold failure (nothing cached yet) returns `null` and the UI hides it | `revalidate = 3600`, per-repo `unstable_cache` (3600s) |
 | `/api/spotify` | GET | Now playing or last played track (`SpotifyTrack`) | 60s |
 | `/api/whoop` | GET | `LivePulse` (`src/lib/whoop.ts`): `{ date, recovery, strain \| null, sleepPerformance \| null }` for the Whoop day of the latest scored recovery. Only these public metrics leave the server. Any failure → `500 { error }` | `force-dynamic`, `s-maxage=3600, stale-while-revalidate=3600` |
@@ -42,3 +42,9 @@ Repo: `AP3008/web-portfolio-api`. Base URL `https://web-portfolio-api-nine.verce
 | POST | `/matrix/toggle` | yes | `{ row, col }` (0–2) | `{ row, col, value }` |
 
 Errors: `401 { error: "unauthorized" }`, `400 { error: "row or col out of bounds" }`, `400 { error: "invalid JSON body" }`. The matrix is always 3×3 and its cells are only 0 or 1.
+
+## Public portfolio documents
+
+`src/proxy.ts` serves Markdown on explicit requests for `text/markdown` with higher preference than HTML. Ordinary requests use Next.js HTML and framework navigation keeps its normal response. The Markdown is generated from shared data in `src/lib/portfolioMarkdown.ts`.
+
+The static endpoints `/llms.txt`, `/llms-full.txt`, `/robots.txt` and `/sitemap.xml` need no credentials. See [Editing content](editing-content.md) for routes and test commands.

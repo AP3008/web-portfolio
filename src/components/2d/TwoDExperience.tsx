@@ -9,12 +9,12 @@ import { TwoDLayout } from "./TwoDLayout";
 import { InfoBar } from "./InfoBar";
 import { InfoSection } from "./InfoSection";
 import { HomeSections } from "./home-sections/HomeSections";
+import { greeting, role, subject, university, employer } from "@/content/profile";
 
-const GREETING = "Hey! I'm Adam";
 const TYPING_SPEED_MS = 80;
 
 export function TwoDExperience() {
-  const displayed = useTypingEffect(GREETING, TYPING_SPEED_MS);
+  const displayed = useTypingEffect(greeting, TYPING_SPEED_MS);
 
   return (
     <TwoDLayout backHref={ROUTES.HOME}>
@@ -27,7 +27,8 @@ export function TwoDExperience() {
               className="text-3xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
               style={{ color: "var(--rp-text)" }}
             >
-              {displayed}
+              <span className="[@media(scripting:enabled)]:sr-only">{greeting}</span>
+              <span aria-hidden="true">{displayed}</span>
               <span
                 className="inline-block w-0.75 ml-1 align-baseline"
                 style={{
@@ -41,25 +42,25 @@ export function TwoDExperience() {
               className="text-sm leading-relaxed sm:text-base md:text-lg"
               style={{ color: "var(--rp-subtle)" }}
             >
-              Full Stack Developer | Computer Science @{" "}
+              {role} | {subject} @{" "}
               <a
-                href="https://www.uwo.ca/index.html"
+                href={university.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline decoration-1 underline-offset-2 hover:decoration-2"
                 style={{ color: "var(--rp-foam)" }}
               >
-                Western
+                {university.short}
               </a>{" "}
               | SWE @{" "}
               <a
-                href="https://savify.ca"
+                href={employer.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline decoration-1 underline-offset-2 hover:decoration-2"
                 style={{ color: "var(--rp-foam)" }}
               >
-                Savify
+                {employer.label}
               </a>
             </p>
             <PersonalSocialLinks align="left" />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect } from "react";
-import { socialLinks } from "../data/socials";
+import { socialLinks } from "@/content/socials";
 
 interface SocialsModalProps {
   onClose: () => void;

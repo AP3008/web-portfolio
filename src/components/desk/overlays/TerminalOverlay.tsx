@@ -1,5 +1,6 @@
 "use client";
 
+import { name, role } from "@/content/profile";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { usePortfolioStore } from "@/store/usePortfolioStore";
 import { DESK_OBJECTS, type DeskObjectId } from "@/lib/constants";
@@ -25,8 +26,8 @@ const HELP_TEXT = `Available commands:
   ghostty     — Apply Ghostty theme
   exit        — Exit terminal`;
 
-const WHOAMI_TEXT = `Adam Porbanderwalla
-Full-Stack Developer | Future 10,000x Engineer`;
+const WHOAMI_TEXT = `${name}
+${role} | Future 10,000x Engineer`;
 
 const GHOSTTY_CONFIG = `# --- Ghostty Configuration 1.2.3 ---
 

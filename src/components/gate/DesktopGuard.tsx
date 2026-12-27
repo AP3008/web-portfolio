@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { PortfolioDirectory } from "@/components/PortfolioDirectory";
 import { useRouter } from "next/navigation";
 import { useIsDesktop } from "@/lib/device";
 import { DESKTOP_MIN_WIDTH, ROUTES } from "@/lib/constants";
@@ -19,7 +20,7 @@ export function DesktopGuard({ children }: DesktopGuardProps) {
     router.replace(ROUTES.TWO_D);
   }, [router]);
 
-  if (!isDesktop) return null;
+  if (!isDesktop) return <PortfolioDirectory desk />;
 
   return <>{children}</>;
 }

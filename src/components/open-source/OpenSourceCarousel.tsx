@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { openSourceContributions } from "@/components/desk/data/openSource";
+import { openSourceContributions } from "@/content/openSource";
 import { OpenSourceSlide } from "./OpenSourceSlide";
 import { OpenSourceCarouselControls } from "./OpenSourceCarouselControls";
 

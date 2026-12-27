@@ -35,7 +35,6 @@ export function ThemePicker({ mode = "compact" }: ThemePickerProps) {
   const circleRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
   const [ringStyle, setRingStyle] = useState<React.CSSProperties | null>(null);
-  const hasAnimated = useRef(false);
 
   const updateRing = useCallback(() => {
     const idx = (colorOptions as readonly string[]).indexOf(textColor);
@@ -52,10 +51,6 @@ export function ThemePicker({ mode = "compact" }: ThemePickerProps) {
   }, [textColor, colorOptions, isExpanded]);
 
   useLayoutEffect(() => {
-    // Skip transition on first render
-    if (!hasAnimated.current) {
-      hasAnimated.current = true;
-    }
     updateRing();
   }, [updateRing]);
 
@@ -174,9 +169,7 @@ export function ThemePicker({ mode = "compact" }: ThemePickerProps) {
                 borderRadius: "9999px",
                 border: `2px solid ${textColor}`,
                 pointerEvents: "none",
-                transition: hasAnimated.current
-                  ? "all 300ms cubic-bezier(0.4, 0, 0.2, 1)"
-                  : "none",
+                transition: "all 300ms cubic-bezier(0.4, 0, 0.2, 1)",
                 ...ringStyle,
               }}
             />

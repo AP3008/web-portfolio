@@ -1,7 +1,8 @@
+import { name } from "./profile";
 import { ASSETS } from "@/lib/constants";
 
 export const resumeData = {
   pdfUrl: ASSETS.RESUME_PDF,
-  name: "Adam Porbanderwalla",
+  name,
   title: "Software Engineer",
 };

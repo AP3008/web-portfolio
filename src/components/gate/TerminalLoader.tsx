@@ -19,7 +19,7 @@ export function TerminalLoader() {
   const [typingDone, setTypingDone] = useState(false);
   const [showConnecting, setShowConnecting] = useState(false);
   const [showLoading, setShowLoading] = useState(false);
-  const [showDone, setShowDone] = useState(false);
+  const showDone = usePortfolioStore((s) => s.terminalAnimDone);
 
   // Type out SSH command character by character, starting immediately
   useEffect(() => {
@@ -53,7 +53,6 @@ export function TerminalLoader() {
   useEffect(() => {
     if (!showLoading || percent < 100) return;
 
-    setShowDone(true);
     setTerminalAnimDone(true);
   }, [showLoading, percent, setTerminalAnimDone]);
 

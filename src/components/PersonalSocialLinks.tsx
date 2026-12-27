@@ -1,4 +1,4 @@
-import { socialLinks, type SocialLink } from "@/components/desk/data/socials";
+import { socialLinks, type SocialLink } from "@/content/socials";
 
 type PersonalSocialLinksProps = {
   align?: "left" | "center";
