@@ -1,23 +1,20 @@
-import { BIO_LINKS } from "@/content/about";
+import { bioParts } from "@/content/about";
 
 export function BioLine({ text, color = "var(--rp-foam)" }: { text: string; color?: string }) {
-  const parts = text.split(/(\{\w+\})/g);
-
   return (
     <>
-      {parts.map((part, i) => {
-        const link = BIO_LINKS[part];
-        if (link) {
+      {bioParts(text).map((part, i) => {
+        if (typeof part !== "string") {
           return (
             <a
               key={i}
-              href={link.url}
+              href={part.url}
               target="_blank"
               rel="noopener noreferrer"
               className="underline decoration-1 underline-offset-2 hover:decoration-2"
               style={{ color }}
             >
-              {link.label}
+              {part.label}
             </a>
           );
         }

@@ -83,7 +83,11 @@ for (const [i, p] of projects.entries()) {
   const item = schemas[projectPath][0].itemListElement[i].item;
   assert.equal(item.name, p.title);
   assert.equal(item.codeRepository, links[0]);
-  contains(item.description, p.description);
+  assert.equal(item.url, p.devpostUrl);
+  const description = [p.quote, p.description].filter(Boolean).join(" ");
+  assert.equal(item.description, description);
+  assert.equal(textOf(card.match(/<p\b[^>]*>[\s\S]*?<\/p>/g).at(-1)), description);
+  for (const section of sections) assert.ok(section[i].split("\n\n").includes(description), p.title);
   for (const value of [p.title, p.quote, p.description, p.subtitle, p.award, ...p.techStack].filter(Boolean)) {
     contains(textOf(card), value);
     for (const section of sections) contains(section[i], value);

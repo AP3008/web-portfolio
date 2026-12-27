@@ -4,6 +4,8 @@ export const DESKTOP_MIN_WIDTH = 900;
 /** Route paths */
 export const ROUTES = {
   HOME: "/",
+  MARKDOWN_INDEX: "/llms.txt",
+  FULL_PORTFOLIO: "/llms-full.txt",
   THREE_D: "/3d",
   TWO_D: "/2d",
   TWO_D_ABOUT: "/2d/about",

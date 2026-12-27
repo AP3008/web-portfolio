@@ -1,4 +1,4 @@
-import { employer } from "./profile";
+import { savify } from "./profile";
 
 interface WorkEntry {
   company: string;
@@ -20,13 +20,13 @@ export const WORK_EXPERIENCE: WorkEntry[] = [
     ],
   },
   {
-    company: employer.label,
+    company: savify.label,
     role: "Full-Stack Developer",
     dates: "Jan 2026 – Present",
     bullets: [
       "Shipped marketing landing page in Next.js + React, integrating authentication with the startup's backend for a startup backed by $10K in pre-seed funding.",
     ],
-    url: employer.url,
+    url: savify.url,
   },
   {
     company: "MotiveMinds Pvt. Ltd.",

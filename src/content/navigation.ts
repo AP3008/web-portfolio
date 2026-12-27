@@ -12,6 +12,6 @@ export const pages = [
 export const directory = [
   ...pages.slice(1),
   { path: ASSETS.RESUME_PDF, label: "Résumé" },
-  { path: "/llms.txt", label: "Markdown index" },
-  { path: "/llms-full.txt", label: "Complete portfolio in Markdown" },
+  { path: ROUTES.MARKDOWN_INDEX, label: "Markdown index" },
+  { path: ROUTES.FULL_PORTFOLIO, label: "Complete portfolio in Markdown" },
 ];

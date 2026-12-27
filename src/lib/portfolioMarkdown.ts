@@ -1,4 +1,4 @@
-import { aboutData, BIO_LINKS } from "@/content/about";
+import { aboutData, bioParts } from "@/content/about";
 import { WORK_EXPERIENCE } from "@/content/experience";
 import { directory } from "@/content/navigation";
 import { openSourceContributions } from "@/content/openSource";
@@ -12,7 +12,9 @@ function link({ label, url }: { label: string; url: string }) {
 }
 
 const index = directory.map(({ label, path }) => `- ${link({ label, url: site + path })}`).join("\n");
-const bio = aboutData.bio.map((text) => text.replace(/\{\w+\}/g, (key) => link(BIO_LINKS[key])));
+const bio = aboutData.bio.map((text) =>
+  bioParts(text).map((part) => typeof part === "string" ? part : link(part)).join("")
+);
 const about = ["## About me", ...bio, aboutData.links.map(link).join(" · ")].join("\n\n");
 
 const work = ["## Work experience", ...WORK_EXPERIENCE.map((entry) => [

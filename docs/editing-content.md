@@ -13,7 +13,7 @@ Start in `src/content/`. The 2D site, 3D overlays and agent documents use the sa
 | Résumé metadata | `resume.ts`. Replace the PDF under `public/` and update `ASSETS.RESUME_PDF` in `src/lib/constants.ts` if its filename changes. |
 | Directory labels and destinations | `navigation.ts` uses the routes in `src/lib/constants.ts` |
 
-For example, change Janus's `description` in `projects.ts` once. The card, modal, Markdown and structured data all use the new wording. For a linked phrase in the bio, put a token such as `{western}` in the paragraph and define its label and URL in `BIO_LINKS`. Keep résumé PDF content up to date separately.
+For example, change Janus's `description` in `projects.ts` once. The card, modal, Markdown and structured data all use the new wording. For a linked phrase in the bio, put a token such as `{western}` in the paragraph and define its label and URL in `BIO_LINKS`. When changing jobs, point `employer` at the new organization, leave `savify` intact for past work, and update the bio and work dates. Keep résumé PDF content up to date separately.
 
 ## Read the portfolio
 
